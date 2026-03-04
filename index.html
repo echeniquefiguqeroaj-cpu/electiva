@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>IE Manager - Gestión Escolar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 100%;
+            padding: 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.875rem;
+            width: auto;
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            font-size: 24px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 90;
+            transition: transform 0.3s;
+        }
+
+        .fab:active {
+            transform: scale(0.9);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Lists */
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .list-item {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .list-item:active {
+            transform: scale(0.98);
+        }
+
+        .list-item-content {
+            flex: 1;
+        }
+
+        .list-item-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .list-item-subtitle {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .list-item-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .badge-primary {
+            background: #e0e7ff;
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: var(--success);
+        }
+
+        .list-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .icon-btn-edit {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-btn-delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 20px;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: color 0.3s;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 24px 24px 0 0;
+            padding: 24px;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--light);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* PQRS Styles */
+        .pqrs-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .pqrs-tab {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            white-space: nowrap;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pqrs-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .pqrs-item {
+            border-left: 4px solid var(--primary);
+        }
+
+        .pqrs-item.queja { border-left-color: var(--danger); }
+        .pqrs-item.reclamo { border-left-color: var(--warning); }
+        .pqrs-item.sugerencia { border-left-color: var(--success); }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Search Bar */
+        .search-bar {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        /* Animations */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>🏫 IE Manager</h1>
+        <p id="headerSubtitle">Sistema de Gestión Escolar</p>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="homeSection" class="section active">
+        <div class="container">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="statDocentes">0</div>
+                    <div class="stat-label">Docentes</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statAsignaturas">0</div>
+                    <div class="stat-label">Asignaturas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statAsignaciones">0</div>
+                    <div class="stat-label">Asignaciones</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statPQRS">0</div>
+                    <div class="stat-label">PQRS Pendientes</div>
+                </div>
+            </div>
+
+            <!-- Institucional Card -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">📋 Información Institucional</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nombre de la Institución</label>
+                    <input type="text" class="form-input" id="institucionNombre" placeholder="Ej: Institución Educativa San José">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Dirección</label>
+                    <input type="text" class="form-input" id="institucionDireccion" placeholder="Dirección del colegio">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input type="tel" class="form-input" id="institucionTelefono" placeholder="Teléfono de contacto">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-input" id="institucionEmail" placeholder="correo@institucion.edu">
+                </div>
+                <button class="btn btn-primary" onclick="guardarInstitucional()">
+                    💾 Guardar Información
+                </button>
+            </div>
+
+            <!-- Accesos Rápidos -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">⚡ Accesos Rápidos</span>
+                </div>
+                <button class="btn btn-secondary" onclick="showSection('docentesSection'); return false;">
+                    👨‍🏫 Gestionar Docentes
+                </button>
+                <button class="btn btn-secondary" onclick="showSection('asignaturasSection'); return false;">
+                    📚 Gestionar Asignaturas
+                </button>
+                <button class="btn btn-secondary" onclick="showSection('pqrsSection'); return false;">
+                    📨 Ver PQRS
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCENTES SECTION -->
+    <section id="docentesSection" class="section">
+        <div class="container">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchDocentes" placeholder="Buscar docente..." onkeyup="filtrarDocentes()">
+            </div>
+
+            <div id="listaDocentes" class="list">
+                <!-- Docentes se cargan aquí -->
+            </div>
+
+            <div class="empty-state" id="emptyDocentes" style="display: none;">
+                <div class="empty-icon">👨‍🏫</div>
+                <h3>No hay docentes registrados</h3>
+                <p>Presiona el botón + para agregar el primer docente</p>
+            </div>
+        </div>
+        <button class="fab" onclick="abrirModalDocente()">+</button>
+    </section>
+
+    <!-- ASIGNATURAS SECTION -->
+    <section id="asignaturasSection" class="section">
+        <div class="container">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="searchAsignaturas" placeholder="Buscar asignatura..." onkeyup="filtrarAsignaturas()">
+            </div>
+
+            <div id="listaAsignaturas" class="list">
+                <!-- Asignaturas se cargan aquí -->
+            </div>
+
+            <div class="empty-state" id="emptyAsignaturas" style="display: none;">
+                <div class="empty-icon">📚</div>
+                <h3>No hay asignaturas registradas</h3>
+                <p>Presiona el botón + para agregar la primera asignatura</p>
+            </div>
+        </div>
+        <button class="fab" onclick="abrirModalAsignatura()">+</button>
+    </section>
+
+    <!-- ASIGNACIONES SECTION -->
+    <section id="asignacionesSection" class="section">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">➕ Nueva Asignación</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Docente</label>
+                    <select class="form-select" id="asignacionDocente">
+                        <option value="">Seleccionar docente...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Asignatura</label>
+                    <select class="form-select" id="asignacionAsignatura">
+                        <option value="">Seleccionar asignatura...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Curso/Grado</label>
+                    <input type="text" class="form-input" id="asignacionCurso" placeholder="Ej: 10° A, 11° B">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Horas Semanales</label>
+                    <input type="number" class="form-input" id="asignacionHoras" placeholder="Ej: 4" min="1">
+                </div>
+                <button class="btn btn-primary" onclick="crearAsignacion()">
+                    ✅ Asignar Docente
+                </button>
+            </div>
+
+            <h3 style="margin: 24px 0 16px; font-size: 1.1rem;">📋 Asignaciones Activas</h3>
+            <div id="listaAsignaciones" class="list">
+                <!-- Asignaciones se cargan aquí -->
+            </div>
+
+            <div class="empty-state" id="emptyAsignaciones" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <h3>No hay asignaciones registradas</h3>
+                <p>Crea la primera asignación usando el formulario superior</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PQRS SECTION -->
+    <section id="pqrsSection" class="section">
+        <div class="container">
+            <div class="pqrs-tabs">
+                <button class="pqrs-tab active" onclick="filtrarPQRS('todos')">Todos</button>
+                <button class="pqrs-tab" onclick="filtrarPQRS('peticion')">Peticiones</button>
+                <button class="pqrs-tab" onclick="filtrarPQRS('queja')">Quejas</button>
+                <button class="pqrs-tab" onclick="filtrarPQRS('reclamo')">Reclamos</button>
+                <button class="pqrs-tab" onclick="filtrarPQRS('sugerencia')">Sugerencias</button>
+            </div>
+
+            <div id="listaPQRS" class="list">
+                <!-- PQRS se cargan aquí -->
+            </div>
+
+            <div class="empty-state" id="emptyPQRS" style="display: none;">
+                <div class="empty-icon">📭</div>
+                <h3>No hay PQRS registradas</h3>
+                <p>Presiona el botón + para crear una nueva</p>
+            </div>
+        </div>
+        <button class="fab" onclick="abrirModalPQRS()">+</button>
+    </section>
+
+    <!-- MODAL DOCENTE -->
+    <div id="modalDocente" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="tituloModalDocente">Nuevo Docente</h2>
+                <button class="modal-close" onclick="cerrarModal('modalDocente')">✕</button>
+            </div>
+            <form id="formDocente" onsubmit="guardarDocente(event)">
+                <input type="hidden" id="docenteId">
+                <div class="form-group">
+                    <label class="form-label">Nombres *</label>
+                    <input type="text" class="form-input" id="docenteNombres" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Apellidos *</label>
+                    <input type="text" class="form-input" id="docenteApellidos" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Documento de Identidad *</label>
+                    <input type="text" class="form-input" id="docenteDocumento" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-input" id="docenteEmail">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Teléfono</label>
+                    <input type="tel" class="form-input" id="docenteTelefono">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Especialidad</label>
+                    <input type="text" class="form-input" id="docenteEspecialidad" placeholder="Ej: Matemáticas, Lenguaje">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Estado</label>
+                    <label class="toggle">
+                        <input type="checkbox" id="docenteActivo" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span style="margin-left: 10px; font-size: 0.9rem; color: var(--gray);">Activo</span>
+                </div>
+                <button type="submit" class="btn btn-primary">💾 Guardar Docente</button>
+                <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalDocente')">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ASIGNATURA -->
+    <div id="modalAsignatura" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="tituloModalAsignatura">Nueva Asignatura</h2>
+                <button class="modal-close" onclick="cerrarModal('modalAsignatura')">✕</button>
+            </div>
+            <form id="formAsignatura" onsubmit="guardarAsignatura(event)">
+                <input type="hidden" id="asignaturaId">
+                <div class="form-group">
+                    <label class="form-label">Nombre de la Asignatura *</label>
+                    <input type="text" class="form-input" id="asignaturaNombre" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Código</label>
+                    <input type="text" class="form-input" id="asignaturaCodigo" placeholder="Ej: MAT101">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Área de Conocimiento</label>
+                    <select class="form-select" id="asignaturaArea">
+                        <option value="Ciencias">Ciencias</option>
+                        <option value="Matemáticas">Matemáticas</option>
+                        <option value="Lenguaje">Lenguaje</option>
+                        <option value="Sociales">Ciencias Sociales</option>
+                        <option value="Artes">Artes</option>
+                        <option value="Educación Física">Educación Física</option>
+                        <option value="Tecnología">Tecnología</option>
+                        <option value="Otra">Otra</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Intensidad Horaria Semanal</label>
+                    <input type="number" class="form-input" id="asignaturaHoras" min="1" max="40">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descripción</label>
+                    <input type="text" class="form-input" id="asignaturaDescripcion">
+                </div>
+                <button type="submit" class="btn btn-primary">💾 Guardar Asignatura</button>
+                <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalAsignatura')">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PQRS -->
+    <div id="modalPQRS" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Nueva PQRS</h2>
+                <button class="modal-close" onclick="cerrarModal('modalPQRS')">✕</button>
+            </div>
+            <form id="formPQRS" onsubmit="guardarPQRS(event)">
+                <div class="form-group">
+                    <label class="form-label">Tipo *</label>
+                    <select class="form-select" id="pqrsTipo" required>
+                        <option value="peticion">Petición</option>
+                        <option value="queja">Queja</option>
+                        <option value="reclamo">Reclamo</option>
+                        <option value="sugerencia">Sugerencia</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nombre del Remitente *</label>
+                    <input type="text" class="form-input" id="pqrsRemitente" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Correo o Teléfono</label>
+                    <input type="text" class="form-input" id="pqrsContacto">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Asunto *</label>
+                    <input type="text" class="form-input" id="pqrsAsunto" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Descripción Detallada *</label>
+                    <textarea class="form-input" id="pqrsDescripcion" rows="4" required style="resize: vertical; font-family: inherit;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Prioridad</label>
+                    <select class="form-select" id="pqrsPrioridad">
+                        <option value="baja">Baja</option>
+                        <option value="media" selected>Media</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">📨 Enviar PQRS</button>
+                <button type="button" class="btn btn-secondary" onclick="cerrarModal('modalPQRS')">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="showSection('homeSection')" data-section="homeSection">
+            <span class="nav-icon">🏠</span>
+            <span>Inicio</span>
+        </button>
+        <button class="nav-item" onclick="showSection('docentesSection')" data-section="docentesSection">
+            <span class="nav-icon">👨‍🏫</span>
+            <span>Docentes</span>
+        </button>
+        <button class="nav-item" onclick="showSection('asignaturasSection')" data-section="asignaturasSection">
+            <span class="nav-icon">📚</span>
+            <span>Asignaturas</span>
+        </button>
+        <button class="nav-item" onclick="showSection('asignacionesSection')" data-section="asignacionesSection">
+            <span class="nav-icon">📝</span>
+            <span>Asignar</span>
+        </button>
+        <button class="nav-item" onclick="showSection('pqrsSection')" data-section="pqrsSection">
+            <span class="nav-icon">📨</span>
+            <span>PQRS</span>
+        </button>
+    </nav>
+
+    <script>
+        // DATA STORAGE
+        const Storage = {
+            get: (key) => {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : [];
+            },
+            set: (key, value) => {
+                localStorage.setItem(key, JSON.stringify(value));
+            },
+            getInstitucional: () => {
+                const data = localStorage.getItem('institucional');
+                return data ? JSON.parse(data) : {};
+            },
+            setInstitucional: (value) => {
+                localStorage.setItem('institucional', JSON.stringify(value));
+            }
+        };
+
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarInstitucional();
+            actualizarStats();
+            cargarDocentes();
+            cargarAsignaturas();
+            cargarAsignaciones();
+            cargarPQRS();
+            actualizarSelects();
+        });
+
+        // NAVIGATION
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.section === sectionId) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update header
+            const titles = {
+                'homeSection': 'Sistema de Gestión Escolar',
+                'docentesSection': 'Gestión de Docentes',
+                'asignaturasSection': 'Gestión de Asignaturas',
+                'asignacionesSection': 'Asignación de Docentes',
+                'pqrsSection': 'PQRS - Gestión de Solicitudes'
+            };
+            document.getElementById('headerSubtitle').textContent = titles[sectionId] || '';
+
+            // Refresh data
+            if (sectionId === 'docentesSection') cargarDocentes();
+            if (sectionId === 'asignaturasSection') cargarAsignaturas();
+            if (sectionId === 'asignacionesSection') {
+                cargarAsignaciones();
+                actualizarSelects();
+            }
+            if (sectionId === 'pqrsSection') cargarPQRS();
+        }
+
+        // STATS
+        function actualizarStats() {
+            const docentes = Storage.get('docentes');
+            const asignaturas = Storage.get('asignaturas');
+            const asignaciones = Storage.get('asignaciones');
+            const pqrs = Storage.get('pqrs').filter(p => p.estado !== 'resuelto');
+
+            document.getElementById('statDocentes').textContent = docentes.length;
+            document.getElementById('statAsignaturas').textContent = asignaturas.length;
+            document.getElementById('statAsignaciones').textContent = asignaciones.length;
+            document.getElementById('statPQRS').textContent = pqrs.length;
+        }
+
+        // INSTITUCIONAL
+        function cargarInstitucional() {
+            const data = Storage.getInstitucional();
+            if (data.nombre) document.getElementById('institucionNombre').value = data.nombre;
+            if (data.direccion) document.getElementById('institucionDireccion').value = data.direccion;
+            if (data.telefono) document.getElementById('institucionTelefono').value = data.telefono;
+            if (data.email) document.getElementById('institucionEmail').value = data.email;
+        }
+
+        function guardarInstitucional() {
+            const data = {
+                nombre: document.getElementById('institucionNombre').value,
+                direccion: document.getElementById('institucionDireccion').value,
+                telefono: document.getElementById('institucionTelefono').value,
+                email: document.getElementById('institucionEmail').value
+            };
+            Storage.setInstitucional(data);
+            mostrarNotificacion('Información institucional guardada correctamente');
+        }
+
+        // DOCENTES CRUD
+        function cargarDocentes() {
+            const docentes = Storage.get('docentes');
+            const container = document.getElementById('listaDocentes');
+            const empty = document.getElementById('emptyDocentes');
+            const search = document.getElementById('searchDocentes').value.toLowerCase();
+
+            const filtrados = docentes.filter(d => 
+                d.nombres.toLowerCase().includes(search) || 
+                d.apellidos.toLowerCase().includes(search) ||
+                d.documento.includes(search)
+            );
+
+            if (filtrados.length === 0) {
+                container.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            container.innerHTML = filtrados.map(docente => `
+                <div class="list-item">
+                    <div class="list-item-content">
+                        <div class="list-item-title">${docente.nombres} ${docente.apellidos}</div>
+                        <div class="list-item-subtitle">Doc. ${docente.documento} • ${docente.especialidad || 'Sin especialidad'}</div>
+                        <span class="list-item-badge ${docente.activo ? 'badge-success' : 'badge-primary'}">
+                            ${docente.activo ? 'Activo' : 'Inactivo'}
+                        </span>
+                    </div>
+                    <div class="list-item-actions">
+                        <button class="icon-btn icon-btn-edit" onclick="editarDocente('${docente.id}')">✏️</button>
+                        <button class="icon-btn icon-btn-delete" onclick="eliminarDocente('${docente.id}')">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filtrarDocentes() {
+            cargarDocentes();
+        }
+
+        function abrirModalDocente() {
+            document.getElementById('formDocente').reset();
+            document.getElementById('docenteId').value = '';
+            document.getElementById('tituloModalDocente').textContent = 'Nuevo Docente';
+            document.getElementById('modalDocente').classList.add('active');
+        }
+
+        function editarDocente(id) {
+            const docentes = Storage.get('docentes');
+            const docente = docentes.find(d => d.id === id);
+            if (!docente) return;
+
+            document.getElementById('docenteId').value = docente.id;
+            document.getElementById('docenteNombres').value = docente.nombres;
+            document.getElementById('docenteApellidos').value = docente.apellidos;
+            document.getElementById('docenteDocumento').value = docente.documento;
+            document.getElementById('docenteEmail').value = docente.email || '';
+            document.getElementById('docenteTelefono').value = docente.telefono || '';
+            document.getElementById('docenteEspecialidad').value = docente.especialidad || '';
+            document.getElementById('docenteActivo').checked = docente.activo;
+
+            document.getElementById('tituloModalDocente').textContent = 'Editar Docente';
+            document.getElementById('modalDocente').classList.add('active');
+        }
+
+        function guardarDocente(e) {
+            e.preventDefault();
+            const id = document.getElementById('docenteId').value;
+            const docente = {
+                id: id || Date.now().toString(),
+                nombres: document.getElementById('docenteNombres').value,
+                apellidos: document.getElementById('docenteApellidos').value,
+                documento: document.getElementById('docenteDocumento').value,
+                email: document.getElementById('docenteEmail').value,
+                telefono: document.getElementById('docenteTelefono').value,
+                especialidad: document.getElementById('docenteEspecialidad').value,
+                activo: document.getElementById('docenteActivo').checked,
+                fechaRegistro: new Date().toISOString()
+            };
+
+            let docentes = Storage.get('docentes');
+            if (id) {
+                const index = docentes.findIndex(d => d.id === id);
+                if (index !== -1) docentes[index] = docente;
+            } else {
+                docentes.push(docente);
+            }
+
+            Storage.set('docentes', docentes);
+            cerrarModal('modalDocente');
+            cargarDocentes();
+            actualizarStats();
+            actualizarSelects();
+            mostrarNotificacion(id ? 'Docente actualizado' : 'Docente registrado correctamente');
+        }
+
+        function eliminarDocente(id) {
+            if (!confirm('¿Está seguro de eliminar este docente?')) return;
+            
+            let docentes = Storage.get('docentes');
+            docentes = docentes.filter(d => d.id !== id);
+            Storage.set('docentes', docentes);
+            
+            let asignaciones = Storage.get('asignaciones');
+            asignaciones = asignaciones.filter(a => a.docenteId !== id);
+            Storage.set('asignaciones', asignaciones);
+            
+            cargarDocentes();
+            actualizarStats();
+            actualizarSelects();
+            mostrarNotificacion('Docente eliminado');
+        }
+
+        // ASIGNATURAS CRUD
+        function cargarAsignaturas() {
+            const asignaturas = Storage.get('asignaturas');
+            const container = document.getElementById('listaAsignaturas');
+            const empty = document.getElementById('emptyAsignaturas');
+            const search = document.getElementById('searchAsignaturas').value.toLowerCase();
+
+            const filtradas = asignaturas.filter(a => 
+                a.nombre.toLowerCase().includes(search) || 
+                a.codigo.toLowerCase().includes(search)
+            );
+
+            if (filtradas.length === 0) {
+                container.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            container.innerHTML = filtradas.map(asignatura => `
+                <div class="list-item">
+                    <div class="list-item-content">
+                        <div class="list-item-title">${asignatura.nombre}</div>
+                        <div class="list-item-subtitle">${asignatura.codigo || 'Sin código'} • ${asignatura.area}</div>
+                        <span class="list-item-badge badge-primary">${asignatura.horas}h semanales</span>
+                    </div>
+                    <div class="list-item-actions">
+                        <button class="icon-btn icon-btn-edit" onclick="editarAsignatura('${asignatura.id}')">✏️</button>
+                        <button class="icon-btn icon-btn-delete" onclick="eliminarAsignatura('${asignatura.id}')">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filtrarAsignaturas() {
+            cargarAsignaturas();
+        }
+
+        function abrirModalAsignatura() {
+            document.getElementById('formAsignatura').reset();
+            document.getElementById('asignaturaId').value = '';
+            document.getElementById('tituloModalAsignatura').textContent = 'Nueva Asignatura';
+            document.getElementById('modalAsignatura').classList.add('active');
+        }
+
+        function editarAsignatura(id) {
+            const asignaturas = Storage.get('asignaturas');
+            const asignatura = asignaturas.find(a => a.id === id);
+            if (!asignatura) return;
+
+            document.getElementById('asignaturaId').value = asignatura.id;
+            document.getElementById('asignaturaNombre').value = asignatura.nombre;
+            document.getElementById('asignaturaCodigo').value = asignatura.codigo || '';
+            document.getElementById('asignaturaArea').value = asignatura.area;
+            document.getElementById('asignaturaHoras').value = asignatura.horas || '';
+            document.getElementById('asignaturaDescripcion').value = asignatura.descripcion || '';
+
+            document.getElementById('tituloModalAsignatura').textContent = 'Editar Asignatura';
+            document.getElementById('modalAsignatura').classList.add('active');
+        }
+
+        function guardarAsignatura(e) {
+            e.preventDefault();
+            const id = document.getElementById('asignaturaId').value;
+            const asignatura = {
+                id: id || Date.now().toString(),
+                nombre: document.getElementById('asignaturaNombre').value,
+                codigo: document.getElementById('asignaturaCodigo').value,
+                area: document.getElementById('asignaturaArea').value,
+                horas: document.getElementById('asignaturaHoras').value,
+                descripcion: document.getElementById('asignaturaDescripcion').value,
+                fechaRegistro: new Date().toISOString()
+            };
+
+            let asignaturas = Storage.get('asignaturas');
+            if (id) {
+                const index = asignaturas.findIndex(a => a.id === id);
+                if (index !== -1) asignaturas[index] = asignatura;
+            } else {
+                asignaturas.push(asignatura);
+            }
+
+            Storage.set('asignaturas', asignaturas);
+            cerrarModal('modalAsignatura');
+            cargarAsignaturas();
+            actualizarStats();
+            actualizarSelects();
+            mostrarNotificacion(id ? 'Asignatura actualizada' : 'Asignatura registrada correctamente');
+        }
+
+        function eliminarAsignatura(id) {
+            if (!confirm('¿Está seguro de eliminar esta asignatura?')) return;
+            
+            let asignaturas = Storage.get('asignaturas');
+            asignaturas = asignaturas.filter(a => a.id !== id);
+            Storage.set('asignaturas', asignaturas);
+            
+            let asignaciones = Storage.get('asignaciones');
+            asignaciones = asignaciones.filter(a => a.asignaturaId !== id);
+            Storage.set('asignaciones', asignaciones);
+            
+            cargarAsignaturas();
+            actualizarStats();
+            actualizarSelects();
+            mostrarNotificacion('Asignatura eliminada');
+        }
+
+        function actualizarSelects() {
+            const docentes = Storage.get('docentes').filter(d => d.activo);
+            const asignaturas = Storage.get('asignaturas');
+
+            const selectDocente = document.getElementById('asignacionDocente');
+            const selectAsignatura = document.getElementById('asignacionAsignatura');
+
+            selectDocente.innerHTML = '<option value="">Seleccionar docente...</option>' +
+                docentes.map(d => `<option value="${d.id}">${d.nombres} ${d.apellidos}</option>`).join('');
+
+            selectAsignatura.innerHTML = '<option value="">Seleccionar asignatura...</option>' +
+                asignaturas.map(a => `<option value="${a.id}">${a.nombre} (${a.codigo || 'Sin código'})</option>`).join('');
+        }
+
+        function crearAsignacion() {
+            const docenteId = document.getElementById('asignacionDocente').value;
+            const asignaturaId = document.getElementById('asignacionAsignatura').value;
+            const curso = document.getElementById('asignacionCurso').value;
+            const horas = document.getElementById('asignacionHoras').value;
+
+            if (!docenteId || !asignaturaId || !curso) {
+                alert('Por favor complete todos los campos obligatorios');
+                return;
+            }
+
+            const asignacion = {
+                id: Date.now().toString(),
+                docenteId,
+                asignaturaId,
+                curso,
+                horas: horas || '',
+                fechaAsignacion: new Date().toISOString()
+            };
+
+            const asignaciones = Storage.get('asignaciones');
+            asignaciones.push(asignacion);
+            Storage.set('asignaciones', asignaciones);
+
+            document.getElementById('asignacionDocente').value = '';
+            document.getElementById('asignacionAsignatura').value = '';
+            document.getElementById('asignacionCurso').value = '';
+            document.getElementById('asignacionHoras').value = '';
+
+            cargarAsignaciones();
+            actualizarStats();
+            mostrarNotificacion('Asignación creada correctamente');
+        }
+
+        function cargarAsignaciones() {
+            const asignaciones = Storage.get('asignaciones');
+            const docentes = Storage.get('docentes');
+            const asignaturas = Storage.get('asignaturas');
+            const container = document.getElementById('listaAsignaciones');
+            const empty = document.getElementById('emptyAsignaciones');
+
+            if (asignaciones.length === 0) {
+                container.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            container.innerHTML = asignaciones.map(asp => {
+                const docente = docentes.find(d => d.id === asp.docenteId);
+                const asignatura = asignaturas.find(a => a.id === asp.asignaturaId);
+                
+                return `
+                    <div class="list-item">
+                        <div class="list-item-content">
+                            <div class="list-item-title">${asignatura ? asignatura.nombre : 'Asignatura eliminada'}</div>
+                            <div class="list-item-subtitle">
+                                👤 ${docente ? docente.nombres + ' ' + docente.apellidos : 'Docente eliminado'}<br>
+                                🏫 Curso: ${asp.curso} ${asp.horas ? '• ⏰ ' + asp.horas + 'h' : ''}
+                            </div>
+                        </div>
+                        <div class="list-item-actions">
+                            <button class="icon-btn icon-btn-delete" onclick="eliminarAsignacion('${asp.id}')">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function eliminarAsignacion(id) {
+            if (!confirm('¿Eliminar esta asignación?')) return;
+            
+            let asignaciones = Storage.get('asignaciones');
+            asignaciones = asignaciones.filter(a => a.id !== id);
+            Storage.set('asignaciones', asignaciones);
+            
+            cargarAsignaciones();
+            actualizarStats();
+            mostrarNotificacion('Asignación eliminada');
+        }
+
+        //PQRS
+        let pqrsFilter = 'todos';
+
+        function cargarPQRS() {
+            const pqrs = Storage.get('pqrs');
+            const container = document.getElementById('listaPQRS');
+            const empty = document.getElementById('emptyPQRS');
+
+            const filtrados = pqrsFilter === 'todos' 
+                ? pqrs 
+                : pqrs.filter(p => p.tipo === pqrsFilter);
+
+            if (filtrados.length === 0) {
+                container.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+            container.innerHTML = filtrados.map(p => `
+                <div class="list-item pqrs-item ${p.tipo}">
+                    <div class="list-item-content">
+                        <div class="list-item-title">${p.asunto}</div>
+                        <div class="list-item-subtitle">
+                            👤 ${p.remitente} • ${formatearFecha(p.fecha)}<br>
+                            ${p.descripcion.substring(0, 60)}...
+                        </div>
+                        <span class="list-item-badge badge-${p.estado === 'resuelto' ? 'success' : 'primary'}">
+                            ${p.estado === 'resuelto' ? '✓ Resuelto' : '⏳ Pendiente'}
+                        </span>
+                    </div>
+                    <div class="list-item-actions">
+                        ${p.estado !== 'resuelto' ? 
+                            `<button class="icon-btn icon-btn-edit" onclick="resolverPQRS('${p.id}')">✓</button>` : ''
+                        }
+                        <button class="icon-btn icon-btn-delete" onclick="eliminarPQRS('${p.id}')">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filtrarPQRS(tipo) {
+            pqrsFilter = tipo;
+            document.querySelectorAll('.pqrs-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            cargarPQRS();
+        }
+
+        function abrirModalPQRS() {
+            document.getElementById('formPQRS').reset();
+            document.getElementById('modalPQRS').classList.add('active');
+        }
+
+        function guardarPQRS(e) {
+            e.preventDefault();
+            const pqrs = {
+                id: Date.now().toString(),
+                tipo: document.getElementById('pqrsTipo').value,
+                remitente: document.getElementById('pqrsRemitente').value,
+                contacto: document.getElementById('pqrsContacto').value,
+                asunto: document.getElementById('pqrsAsunto').value,
+                descripcion: document.getElementById('pqrsDescripcion').value,
+                prioridad: document.getElementById('pqrsPrioridad').value,
+                estado: 'pendiente',
+                fecha: new Date().toISOString()
+            };
+
+            const lista = Storage.get('pqrs');
+            lista.push(pqrs);
+            Storage.set('pqrs', lista);
+
+            cerrarModal('modalPQRS');
+            cargarPQRS();
+            actualizarStats();
+            mostrarNotificacion('PQRS registrada correctamente');
+        }
+
+        function resolverPQRS(id) {
+            let pqrs = Storage.get('pqrs');
+            const index = pqrs.findIndex(p => p.id === id);
+            if (index !== -1) {
+                pqrs[index].estado = 'resuelto';
+                pqrs[index].fechaResolucion = new Date().toISOString();
+                Storage.set('pqrs', pqrs);
+                cargarPQRS();
+                actualizarStats();
+                mostrarNotificacion('PQRS marcada como resuelta');
+            }
+        }
+
+        function eliminarPQRS(id) {
+            if (!confirm('¿Eliminar esta PQRS?')) return;
+            
+            let pqrs = Storage.get('pqrs');
+            pqrs = pqrs.filter(p => p.id !== id);
+            Storage.set('pqrs', pqrs);
+            
+            cargarPQRS();
+            actualizarStats();
+            mostrarNotificacion('PQRS eliminada');
+        }
+
+        //UTILITIES
+        function cerrarModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function formatearFecha(fechaStr) {
+            const fecha = new Date(fechaStr);
+            return fecha.toLocaleDateString('es-ES', { 
+                day: '2-digit', 
+                month: 'short', 
+                year: 'numeric' 
+            });
+        }
+
+        function mostrarNotificacion(mensaje) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--dark);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 25px;
+                font-weight: 500;
+                z-index: 300;
+                animation: slideDown 0.3s;
+                box-shadow: var(--shadow-lg);
+            `;
+            toast.textContent = mensaje;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateX(-50%) translateY(0); }
+                to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
